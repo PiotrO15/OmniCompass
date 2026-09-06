@@ -42,6 +42,13 @@ public record CompassType(
             ).apply(instance, CompassType::new)
     );
 
+    public static final Codec<CompassType> NETWORK_CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
+                    Codec.INT.optionalFieldOf("needle_color", 0xFFFFFF).forGetter(CompassType::needleColor),
+                    Codec.INT.optionalFieldOf("needle_shade_color", 0xFFFFFF).forGetter(CompassType::needleShadeColor)
+            ).apply(instance, (needleColor, needleShadeColor) -> new CompassType(List.of(), needleColor, needleShadeColor))
+    );
+
     public static class CompassTypeBuilder {
         private List<CompassTarget> entries;
         private int needleColor = 0xFFFFFF;

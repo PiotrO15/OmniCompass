@@ -17,8 +17,8 @@ import java.util.function.Supplier;
 
 public class FabricPlatform extends Platform {
     @Override
-    public <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec) {
-        DynamicRegistries.registerSynced(key, codec, codec);
+    public <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> networkCodec) {
+        DynamicRegistries.registerSynced(key, codec, networkCodec);
     }
 
     @Override

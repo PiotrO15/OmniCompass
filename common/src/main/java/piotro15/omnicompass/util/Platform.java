@@ -21,7 +21,7 @@ public abstract class Platform {
         return platform;
     }
 
-    public abstract <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec);
+    public abstract <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> streamCodec);
 
     public abstract void registerItemTint(ItemColor itemColor, Supplier<Item> itemSupplier);
 

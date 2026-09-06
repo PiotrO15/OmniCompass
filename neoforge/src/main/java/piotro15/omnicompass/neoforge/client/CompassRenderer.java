@@ -18,7 +18,8 @@ import piotro15.omnicompass.common.registry.ModDataComponents;
 
 public class CompassRenderer extends BlockEntityWithoutLevelRenderer {
     public static final CompassRenderer INSTANCE = new CompassRenderer();
-    private static final ResourceLocation DEFAULT_COMPASS_LOCATION = ResourceLocation.fromNamespaceAndPath("minecraft", "item/compass");
+    private static final ResourceLocation DEFAULT_COMPASS_LOCATION = ResourceLocation.fromNamespaceAndPath("minecraft", "compass/compass");
+    private static final ResourceLocation DEFAULT_NEEDLE_LOCATION = ResourceLocation.fromNamespaceAndPath("minecraft", "compass/compass_needle");
 
     public CompassRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
@@ -46,27 +47,34 @@ public class CompassRenderer extends BlockEntityWithoutLevelRenderer {
 
         BakedModel baseModel = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(baseModelLocation));
         BakedModel needleModel = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(needleModelLocation));
+
+        if (baseModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
+            baseModel = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(DEFAULT_COMPASS_LOCATION));
+        }
+
+        baseModel = baseModel.getOverrides().resolve(baseModel, itemStack, Minecraft.getInstance().level, Minecraft.getInstance().player, packedLight);
+
+        if (needleModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
+            needleModel = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(DEFAULT_NEEDLE_LOCATION));
+        }
+
         if (!needleModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
             needleModel = needleModel.getOverrides().resolve(needleModel, itemStack, Minecraft.getInstance().level, Minecraft.getInstance().player, packedLight);
         }
-        baseModel = baseModel.getOverrides().resolve(baseModel, itemStack, Minecraft.getInstance().level, Minecraft.getInstance().player, packedLight);
 
+        poseStack.popPose();
+        poseStack.pushPose();
 
-        if (baseModel != null && !baseModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
-            poseStack.popPose();
-            poseStack.pushPose();
+        baseModel.applyTransform(itemDisplayContext, poseStack, isLeftHand(itemDisplayContext));
 
-            baseModel.applyTransform(itemDisplayContext, poseStack, isLeftHand(itemDisplayContext));
+        poseStack.translate(-0.5F, -0.5F, -0.5F);
 
-            poseStack.translate(-0.5F, -0.5F, -0.5F);
+        RenderType renderType = ItemBlockRenderTypes.getRenderType(itemStack, true);
+        VertexConsumer vertexConsumer = multiBufferSource.getBuffer(renderType);
+        renderer.renderModelLists(baseModel, itemStack, packedLight, packedOverlay, poseStack, vertexConsumer);
 
-            RenderType renderType = ItemBlockRenderTypes.getRenderType(itemStack, true);
-            VertexConsumer vertexConsumer = multiBufferSource.getBuffer(renderType);
-            renderer.renderModelLists(baseModel, itemStack, packedLight, packedOverlay, poseStack, vertexConsumer);
-
-            if (needleModel != null && !needleModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
-                renderer.renderModelLists(needleModel, itemStack, packedLight, packedOverlay, poseStack, vertexConsumer);
-            }
+        if (needleModel != null && !needleModel.equals(Minecraft.getInstance().getModelManager().getMissingModel())) {
+            renderer.renderModelLists(needleModel, itemStack, packedLight, packedOverlay, poseStack, vertexConsumer);
         }
     }
 

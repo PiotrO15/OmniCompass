@@ -12,6 +12,6 @@ public class ModRegistries {
             ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(OmniCompass.MOD_ID, "compass_type"));
 
     public static void init() {
-        Platform.getInstance().registerDataRegistry(COMPASS_TYPE, CompassType.CODEC);
+        Platform.getInstance().registerDataRegistry(COMPASS_TYPE, CompassType.CODEC, CompassType.NETWORK_CODEC);
     }
 }

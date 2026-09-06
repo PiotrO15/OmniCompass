@@ -5,6 +5,8 @@
   "gui.omnicompass.title": "Select a Target",
   "item.omnicompass.compass": "Unknown Compass",
   "omnicompass.compass.found": "Target found!",
+  "omnicompass.compass.invalid_compass": "Not a valid compass",
+  "omnicompass.compass.no_targets": "No unlocked targets",
   "omnicompass.compass.not_found": "No valid targets found",
   "omnicompass.compass.scanning": "Scanning for targets...",
   "omnicompass.configuration.biome_blacklist": "Biome Blacklist",

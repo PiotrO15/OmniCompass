@@ -56,7 +56,13 @@ public class CompassItem extends Item {
             Registry<CompassType> registry = level.registryAccess().registryOrThrow(ModRegistries.COMPASS_TYPE);
             CompassType compassType = registry.get(typeComponent);
 
-            if (compassType == null || compassType.entries().isEmpty()) {
+            if (compassType == null) {
+                player.displayClientMessage(Component.translatable("omnicompass.compass.invalid_compass"), true);
+                return InteractionResultHolder.fail(itemStack);
+            }
+
+            if (compassType.entries().isEmpty()) {
+                player.displayClientMessage(Component.translatable("omnicompass.compass.no_targets"), true);
                 return InteractionResultHolder.fail(itemStack);
             }
 
