@@ -66,9 +66,15 @@ public class CompassItem extends Item {
                 return InteractionResultHolder.fail(itemStack);
             }
 
-            List<CompassTargetType> targets = compassType.getTargets((ServerLevel) level).stream()
+            List<CompassTargetType> targets = compassType.getUnlockedTargets((ServerLevel) level, (ServerPlayer) player).stream()
                     .map(t -> new CompassTargetType(t.targetType(), t.entryId(), t.isTag()))
                     .toList();
+
+            if (targets.isEmpty()) {
+                player.displayClientMessage(Component.translatable("omnicompass.compass.no_unlocked_targets"), true);
+                return InteractionResultHolder.fail(itemStack);
+            }
+
             Platform.getInstance().sendToPlayer((ServerPlayer) player, new CompassScreenPacket(typeComponent, targets));
             return InteractionResultHolder.success(itemStack);
         }

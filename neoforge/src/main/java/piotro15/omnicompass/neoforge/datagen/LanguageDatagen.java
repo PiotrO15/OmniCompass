@@ -19,7 +19,8 @@ public class LanguageDatagen extends LanguageProvider {
         add("gui.omnicompass.title", "Select a Target");
 
         add("omnicompass.compass.invalid_compass", "Not a valid compass");
-        add("omnicompass.compass.no_targets", "No unlocked targets");
+        add("omnicompass.compass.no_targets", "This compass has no targets");
+        add("omnicompass.compass.no_unlocked_targets", "You haven't unlocked any of this compass' targets");
         add("omnicompass.compass.scanning", "Scanning for targets...");
         add("omnicompass.compass.found", "Target found!");
         add("omnicompass.compass.not_found", "No valid targets found");

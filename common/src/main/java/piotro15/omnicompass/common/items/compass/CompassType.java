@@ -3,6 +3,7 @@ package piotro15.omnicompass.common.items.compass;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import piotro15.omnicompass.common.items.compass.targets.CompassTarget;
 import piotro15.omnicompass.common.items.compass.targets.MultiTarget;
 import piotro15.omnicompass.common.items.compass.targets.SingleTarget;
@@ -32,6 +33,10 @@ public record CompassType(
             }).toList());
         }
         return CACHED_TARGETS.get(this);
+    }
+
+    public List<SingleTarget> getUnlockedTargets(ServerLevel level, ServerPlayer player) {
+        return getTargets(level).stream().filter(target -> target.isUnlocked(player)).toList();
     }
 
     public static final Codec<CompassType> CODEC = RecordCodecBuilder.create(

@@ -24,7 +24,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import piotro15.omnicompass.OmniCompass;
 import net.neoforged.fml.common.Mod;
 import piotro15.omnicompass.common.items.compass.CompassType;
-import piotro15.omnicompass.common.items.compass.targets.AllOfTarget;
 import piotro15.omnicompass.common.items.compass.targets.SingleTarget;
 import piotro15.omnicompass.common.network.CompassSelectEntryPacket;
 import piotro15.omnicompass.common.network.CompassScreenPacket;
@@ -84,7 +83,7 @@ public final class OmniCompassNeoForge {
                             return;
                         }
 
-                        SingleTarget singleTarget = compassType.getTargets((ServerLevel) ctx.player().level()).stream()
+                        SingleTarget singleTarget = compassType.getUnlockedTargets((ServerLevel) ctx.player().level(), player).stream()
                                 .filter(entry ->
                                         entry.entryId().equals(msg.targetId()) &&
                                         entry.targetType().equals(msg.targetType())
