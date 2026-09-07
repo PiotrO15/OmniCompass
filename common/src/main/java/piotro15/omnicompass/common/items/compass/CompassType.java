@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import piotro15.omnicompass.common.items.compass.targets.CompassTarget;
 import piotro15.omnicompass.common.items.compass.targets.MultiTarget;
 import piotro15.omnicompass.common.items.compass.targets.SingleTarget;
@@ -36,6 +37,10 @@ public record CompassType(
         return CACHED_TARGETS.get(this);
     }
 
+    public List<SingleTarget> getUnlockedTargets(ServerLevel level, ServerPlayer player) {
+        return getTargets(level).stream().filter(target -> target.isUnlocked(player)).toList();
+    }
+
     public static final Codec<CompassType> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     CompassTargetRegistry.CODEC.listOf().fieldOf("entries").forGetter(CompassType::entries),
@@ -43,6 +48,14 @@ public record CompassType(
                     Codec.INT.optionalFieldOf("needle_shade_color", 0xFFFFFF).forGetter(CompassType::needleShadeColor),
                     Identifier.CODEC.optionalFieldOf("model", Identifier.withDefaultNamespace("compass")).forGetter(CompassType::model)
             ).apply(instance, CompassType::new)
+    );
+
+    public static final Codec<CompassType> NETWORK_CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
+                    Codec.INT.optionalFieldOf("needle_color", 0xFFFFFF).forGetter(CompassType::needleColor),
+                    Codec.INT.optionalFieldOf("needle_shade_color", 0xFFFFFF).forGetter(CompassType::needleShadeColor),
+                    Identifier.CODEC.optionalFieldOf("model", Identifier.withDefaultNamespace("compass")).forGetter(CompassType::model)
+            ).apply(instance, (needleColor, needleShadeColor, model) -> new CompassType(List.of(), needleColor, needleShadeColor, model))
     );
 
     public static class CompassTypeBuilder {

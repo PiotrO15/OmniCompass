@@ -29,8 +29,8 @@ public class NeoForgePlatform extends Platform {
 
 
     @Override
-    public <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec) {
-        dataRegistryRegisterables.add(new DataRegistryRegisterable<>(key, codec, codec));
+    public <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> networkCodec) {
+        dataRegistryRegisterables.add(new DataRegistryRegisterable<>(key, codec, networkCodec));
     }
 
     @Override

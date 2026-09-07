@@ -3,7 +3,6 @@ package piotro15.omnicompass.common.items.compass.conditions;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import piotro15.omnicompass.OmniCompass;
@@ -26,8 +25,9 @@ public record AdvancementCondition(
 
     @Override
     public boolean isMet(ServerPlayer player) {
-        var advancement = player.registryAccess().lookupOrThrow(Registries.ADVANCEMENT).get(name);
+        AdvancementHolder holder = player.level().getServer().getAdvancements().get(name);
+        if (holder == null) return false;
 
-        return advancement.filter(advancementReference -> player.getAdvancements().getOrStartProgress(new AdvancementHolder(name, advancementReference.value())).isDone()).isPresent();
+        return player.getAdvancements().getOrStartProgress(holder).isDone();
     }
 }

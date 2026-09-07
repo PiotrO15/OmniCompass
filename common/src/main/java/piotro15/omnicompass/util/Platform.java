@@ -23,7 +23,7 @@ public abstract class Platform {
         return platform;
     }
 
-    public abstract <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec);
+    public abstract <T> void registerDataRegistry(ResourceKey<Registry<T>> key, Codec<T> codec, Codec<T> networkCodec);
 
     public abstract Supplier<Item> registerItem(String name, Function<Item.Properties, ? extends Item> func, Supplier<Item.Properties> properties);
 

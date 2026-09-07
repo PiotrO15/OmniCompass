@@ -65,7 +65,7 @@ public class NeoForgeClient {
             Registry<CompassType> registry = level.registryAccess().lookupOrThrow(ModRegistries.COMPASS_TYPE);
             CompassType compassType = registry.getValue(msg.compassType());
 
-            if (compassType == null || compassType.entries().isEmpty()) {
+            if (compassType == null) {
                 return;
             }
 

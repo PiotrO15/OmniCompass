@@ -33,15 +33,10 @@ public class ItemModelDatagen extends ModelProvider {
 
     @Override
     protected void registerModels(@NonNull BlockModelGenerators blockModels, @NonNull ItemModelGenerators itemModels) {
-        itemModels.itemModelOutput.accept(
-                ModItems.COMPASS.get(),
-                ItemModelUtils.plainModel(Identifier.withDefaultNamespace("oak_sapling"))
-        );
-
         List<RangeSelectItemModel.Entry> overrides = createNeedleModels(itemModels.modelOutput);
 
         itemModels.itemModelOutput.register(
-                OmniCompass.id("compass"),
+                ModItems.COMPASS.get(),
                 new ClientItem(new CompositeModel.Unbaked(List.of(
                         ItemModelUtils.plainModel(OmniCompass.id("item/compass_base")),
                         ItemModelUtils.rangeSelect(new OmniCompassAngle(new OmniCompassAngleState(true)), 32.0F, overrides)

@@ -62,7 +62,7 @@ public final class OmniCompassFabric implements ModInitializer {
                 return;
             }
 
-            SingleTarget singleTarget = compassType.getTargets(player.level()).stream()
+            SingleTarget singleTarget = compassType.getUnlockedTargets(player.level(), player).stream()
                     .filter(entry ->
                             entry.entryId().equals(msg.targetId()) &&
                                     entry.targetType().equals(msg.targetType())

@@ -58,13 +58,25 @@ public class CompassItem extends Item {
             Registry<CompassType> registry = level.registryAccess().lookupOrThrow(ModRegistries.COMPASS_TYPE);
             CompassType compassType = registry.getValue(typeComponent);
 
-            if (compassType == null || compassType.entries().isEmpty()) {
+            if (compassType == null) {
+                player.sendOverlayMessage(Component.translatable("omnicompass.compass.invalid_compass"));
                 return InteractionResult.FAIL;
             }
 
-            List<CompassTargetType> targets = compassType.getTargets((ServerLevel) level).stream()
+            if (compassType.entries().isEmpty()) {
+                player.sendOverlayMessage(Component.translatable("omnicompass.compass.no_targets"));
+                return InteractionResult.FAIL;
+            }
+
+            List<CompassTargetType> targets = compassType.getUnlockedTargets((ServerLevel) level, (ServerPlayer) player).stream()
                     .map(t -> new CompassTargetType(t.targetType(), t.entryId(), t.isTag()))
                     .toList();
+
+            if (targets.isEmpty()) {
+                player.sendOverlayMessage(Component.translatable("omnicompass.compass.no_unlocked_targets"));
+                return InteractionResult.FAIL;
+            }
+
             Platform.getInstance().sendToPlayer((ServerPlayer) player, new CompassScreenPacket(typeComponent, targets));
             return InteractionResult.SUCCESS;
         }

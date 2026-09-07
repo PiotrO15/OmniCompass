@@ -3,7 +3,6 @@ package piotro15.omnicompass.neoforge;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
@@ -86,7 +85,7 @@ public final class OmniCompassNeoForge {
                             return;
                         }
 
-                        SingleTarget singleTarget = compassType.getTargets((ServerLevel) ctx.player().level()).stream()
+                        SingleTarget singleTarget = compassType.getUnlockedTargets(player.level(), player).stream()
                                 .filter(entry ->
                                         entry.entryId().equals(msg.targetId()) &&
                                         entry.targetType().equals(msg.targetType())

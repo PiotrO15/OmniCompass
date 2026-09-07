@@ -52,7 +52,7 @@ public final class OmniCompassFabricClient implements ClientModInitializer {
             Registry<CompassType> registry = level.registryAccess().lookupOrThrow(ModRegistries.COMPASS_TYPE);
             CompassType compassType = registry.getValue(msg.compassType());
 
-            if (compassType == null || compassType.entries().isEmpty()) {
+            if (compassType == null) {
                 return;
             }
 

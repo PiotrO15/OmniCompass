@@ -87,7 +87,7 @@ public record BiomeTarget(
 
         ServerLevel serverLevel = (ServerLevel) level;
 
-        SingleTarget singleTarget = compassType.getTargets(serverLevel).stream().filter(entry -> entry.entryId().equals(entryId) && entry.targetType().equals(entryType)).findFirst().orElseThrow();
+        SingleTarget singleTarget = compassType.getUnlockedTargets(serverLevel, (ServerPlayer) player).stream().filter(entry -> entry.entryId().equals(entryId) && entry.targetType().equals(entryType)).findFirst().orElseThrow();
 
         if (singleTarget instanceof BiomeTarget biomeTarget) {
             AsyncLocator.findBiome(serverLevel, player, stack, biomeTarget, player.getOnPos());

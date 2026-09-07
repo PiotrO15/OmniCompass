@@ -81,7 +81,7 @@ public record StructureTarget(
 
         ServerLevel serverLevel = (ServerLevel) level;
 
-        SingleTarget singleTarget = compassType.getTargets(serverLevel).stream().filter(entry -> entry.entryId().equals(entryId) && entry.targetType().equals(entryType)).findFirst().orElseThrow();
+        SingleTarget singleTarget = compassType.getUnlockedTargets(serverLevel, (ServerPlayer) player).stream().filter(entry -> entry.entryId().equals(entryId) && entry.targetType().equals(entryType)).findFirst().orElseThrow();
 
         if (singleTarget instanceof StructureTarget structureTarget) {
             AsyncLocator.findStructure(serverLevel, player, stack, structureTarget, player.getOnPos());
